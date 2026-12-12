@@ -1,58 +1,62 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import type { ThemeMode, ThemeConfig } from '../types/theme';
-import { THEMES } from './themes';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import type { ThemeMode } from '../types/theme';
+import { THEMES, THEME_STORAGE_KEY } from './themes';
 
 interface ThemeContextType {
   theme: ThemeMode;
-  themeConfig: ThemeConfig;
   setTheme: (theme: ThemeMode) => void;
-  availableThemes: ThemeConfig[];
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const THEME_STORAGE_KEY = 'portfolio_theme_mode';
+/**
+ * O tema inicial já foi aplicado no <html> pelo script inline do
+ * index.html (antes da primeira pintura); aqui só lemos esse valor.
+ */
+function initialTheme(): ThemeMode {
+  const applied = document.documentElement.getAttribute('data-theme');
+  if (applied === 'light' || applied === 'dark') return applied;
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode;
-    if (saved && THEMES[saved]) {
-      return saved;
-    }
-    return 'dark-obsidian';
-  });
+  const [theme, setThemeState] = useState<ThemeMode>(initialTheme);
 
-  const setTheme = (newTheme: ThemeMode) => {
-    setThemeState(newTheme);
-    localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-  };
+  const setTheme = useCallback((next: ThemeMode) => {
+    setThemeState(next);
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  }, []);
 
-  const toggleTheme = () => {
-    const keys = Object.keys(THEMES) as ThemeMode[];
-    const currentIndex = keys.indexOf(theme);
-    const nextTheme = keys[(currentIndex + 1) % keys.length];
-    setTheme(nextTheme);
-  };
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  }, [theme, setTheme]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    Object.keys(THEMES).forEach((t) => {
-      root.classList.remove(`theme-${t}`);
-    });
-    root.classList.add(`theme-${theme}`);
-    root.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEMES[theme].background);
   }, [theme]);
 
-  const value = {
-    theme,
-    themeConfig: THEMES[theme],
-    setTheme,
-    availableThemes: Object.values(THEMES),
-    toggleTheme,
-  };
+  // Sem escolha manual salva, acompanha o sistema operacional.
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+        setThemeState(event.matches ? 'dark' : 'light');
+      }
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 };
 
 export const useTheme = (): ThemeContextType => {

@@ -1,9 +1,8 @@
-export type ThemeMode = 'dark-obsidian' | 'cyber-matrix' | 'midnight-neon' | 'clean-light';
+export type ThemeMode = 'light' | 'dark';
 
 export interface ThemeConfig {
   id: ThemeMode;
-  name: string;
-  accentColor: string;
-  bgPreview: string;
+  /** Cor de fundo principal, espelhada em variables.css (meta theme-color). */
+  background: string;
   isDark: boolean;
 }

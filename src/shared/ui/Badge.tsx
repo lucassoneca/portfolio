@@ -1,28 +1,14 @@
 import React from 'react';
 import './Badge.css';
 
-export interface BadgeProps {
+interface BadgeProps {
+  variant?: 'tag' | 'live' | 'level';
   children: React.ReactNode;
-  variant?: 'default' | 'accent' | 'cyan' | 'emerald' | 'amber' | 'rose' | 'outline';
-  size?: 'sm' | 'md';
-  icon?: React.ReactNode;
-  pulse?: boolean;
-  className?: string;
 }
 
-export const Badge: React.FC<BadgeProps> = ({
-  children,
-  variant = 'default',
-  size = 'md',
-  icon,
-  pulse = false,
-  className = '',
-}) => {
-  return (
-    <span className={`badge-custom badge-${variant} badge-${size} ${className}`}>
-      {pulse && <span className="badge-pulse-dot" />}
-      {icon && <span className="badge-icon">{icon}</span>}
-      <span>{children}</span>
-    </span>
-  );
-};
+export const Badge: React.FC<BadgeProps> = ({ variant = 'tag', children }) => (
+  <span className={`badge badge--${variant}`}>
+    {variant === 'live' && <span className="badge__dot" aria-hidden="true" />}
+    {children}
+  </span>
+);

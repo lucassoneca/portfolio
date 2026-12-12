@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# Portfólio — Lucas Bezerra da Cruz
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfólio pessoal de Lucas Bezerra da Cruz, desenvolvedor full stack na
+SEMOB-DF/SUTINF. Feito com React 19, TypeScript (strict) e Vite, com CSS
+vanilla baseado em design tokens — sem framework de CSS e sem CSS-in-JS.
 
-Currently, two official plugins are available:
+## O que tem aqui
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **PT/EN**: português por padrão, inglês completo (interface e conteúdo),
+  com alternância no topo da página.
+- **Tema claro/escuro**: segue o `prefers-color-scheme` do sistema e aceita
+  troca manual, salva no navegador.
+- **Projetos em destaque** com link para o site no ar, e os demais em grade
+  numerada com modal de resumo.
+- **CV para baixar**: o PDF é carregado sob demanda, só ao clicar no botão.
 
-## React Compiler
+## Como rodar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev     # desenvolvimento
+npm run build   # tsc -b && vite build
+npm run lint    # oxlint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Estrutura
+
+Arquitetura em camadas (variação pragmática de Feature-Sliced Design).
+Detalhes em [ARCHITECTURE.md](./ARCHITECTURE.md).
+
+```
+src/
+├── core/       # tipos, i18n (PT/EN) e tema (claro/escuro)
+├── data/       # conteúdo tipado e localizado (perfil, projetos, experiência, habilidades)
+├── features/   # hero, about, projects, experience, skills, contact
+├── shared/     # ui (Button, Badge, Card, Modal, SectionHeader), components (Navbar, Footer), lib
+└── styles/     # tokens (variables.css), reset, animações e entrada global
+```
+
+Para editar o conteúdo (texto, projetos, habilidades), mexa só em `src/data/`
+— todo texto de conteúdo é `LocalizedText` (`{ pt, en }`), então traduza os
+dois lados. Strings de interface ficam em `src/core/i18n/pt.ts` e `en.ts`.

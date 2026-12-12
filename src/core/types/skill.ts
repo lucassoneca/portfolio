@@ -1,20 +1,17 @@
-export type SkillDomain = 'backend' | 'frontend' | 'cloud_devops' | 'database_cache' | 'architecture_testing';
+import type { LocalizedText } from './i18n';
+
+export type SkillLevel = 'advanced' | 'intermediate';
 
 export interface SkillItem {
-  name: string;
-  level: number; // 0 to 100
-  yearsOfExp: number;
-  highlight?: boolean;
-  category: SkillDomain;
-  icon?: string;
-  tags: string[];
-  description: string;
+  name: LocalizedText;
+  level: SkillLevel;
+  /** Anos de uso prático, quando faz sentido indicar. Sem porcentagens. */
+  years?: number;
 }
 
 export interface SkillGroup {
-  id: SkillDomain;
-  title: string;
-  description: string;
-  icon: string;
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
   skills: SkillItem[];
 }

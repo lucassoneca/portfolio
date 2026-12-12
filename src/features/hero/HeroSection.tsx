@@ -1,93 +1,82 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ArrowDown, Download, Mail } from 'lucide-react';
 import { useI18n } from '../../core/i18n';
 import { profileData } from '../../data/profileData';
-import { Terminal, User, ArrowRight, MessageSquare, Server, Layout, Shield, GraduationCap } from 'lucide-react';
+import { profilePhotoUrl } from '../../assets/profilePhoto';
 import { Button } from '../../shared/ui/Button';
-import { Badge } from '../../shared/ui/Badge';
-import { Card } from '../../shared/ui/Card';
+import { GithubIcon, LinkedinIcon } from '../../shared/ui/Icons';
+import { downloadCv } from '../../shared/lib/downloadCv';
 import './HeroSection.css';
 
-interface HeroSectionProps {
-  onOpenTerminal: () => void;
-}
+export const HeroSection: React.FC = () => {
+  const { t, l } = useI18n();
+  const [downloading, setDownloading] = useState(false);
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
-  const { t } = useI18n();
+  const handleDownloadCv = async () => {
+    setDownloading(true);
+    try {
+      await downloadCv();
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const github = profileData.socialLinks.find((link) => link.platform === 'github');
+  const linkedin = profileData.socialLinks.find((link) => link.platform === 'linkedin');
 
   return (
-    <section id="hero" className="hero-section">
-      <div className="section-container hero-container">
-        {/* Education & Domain Badge */}
-        <div className="hero-badge-container animate-fade-in">
-          <Badge variant="cyan" size="md" icon={<GraduationCap size={15} />}>
-            Análise e Desenvolvimento de Sistemas (ADS)
-          </Badge>
-        </div>
+    <section id="inicio" className="hero">
+      <div className="hero__inner">
+        <div className="hero__text animate-fade-up">
+          <p className="hero__greeting">{t.hero.greeting}</p>
+          <h1 className="hero__name">{profileData.fullName}</h1>
+          <p className="hero__role">{l(profileData.role)}</p>
+          <p className="hero__headline">{l(profileData.headline)}</p>
+          <p className="hero__intro">{l(profileData.intro)}</p>
 
-        {/* Main Headline */}
-        <div className="hero-text-content">
-          <p className="hero-greeting animate-fade-in">
-            {t.hero.greeting} <span className="highlight-name">{profileData.name}</span>
-          </p>
-          <h1 className="hero-headline text-gradient animate-fade-in">
-            {t.hero.headline}
-          </h1>
-          <p className="hero-subheadline animate-fade-in">
-            {profileData.age} anos • {t.hero.subheadline}
-          </p>
-        </div>
-
-        {/* Action CTAs */}
-        <div className="hero-cta-group animate-fade-in">
-          <a href="#projects">
-            <Button variant="primary" size="lg" icon={<ArrowRight size={18} />} iconPosition="right">
+          <div className="hero__actions">
+            <Button href="#projetos">
               {t.hero.viewProjects}
+              <ArrowDown size={18} aria-hidden="true" />
             </Button>
-          </a>
-
-          <a href="#about">
-            <Button variant="secondary" size="lg" icon={<User size={18} />}>
-              {t.hero.aboutMe}
+            <Button variant="secondary" onClick={handleDownloadCv} disabled={downloading}>
+              <Download size={18} aria-hidden="true" />
+              {downloading ? t.hero.downloadingCv : t.hero.downloadCv}
             </Button>
-          </a>
+          </div>
 
-          <Button variant="cyber" size="lg" icon={<Terminal size={18} />} onClick={onOpenTerminal}>
-            {t.hero.openTerminal}
-          </Button>
-
-          <a href="#contact">
-            <Button variant="outline" size="lg" icon={<MessageSquare size={18} />}>
-              {t.nav.contact}
-            </Button>
-          </a>
+          <div className="hero__socials">
+            {github && (
+              <a href={github.url} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <GithubIcon size={20} />
+                <span>{github.username}</span>
+              </a>
+            )}
+            {linkedin && (
+              <a href={linkedin.url} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <LinkedinIcon size={20} />
+                <span>{linkedin.username}</span>
+              </a>
+            )}
+            <a href={`mailto:${profileData.email}`} aria-label="E-mail">
+              <Mail size={20} aria-hidden="true" />
+              <span>{profileData.email}</span>
+            </a>
+          </div>
         </div>
 
-        {/* Interactive Stats Grid */}
-        <div className="hero-stats-grid">
-          {profileData.stats.map((stat) => (
-            <Card key={stat.id} variant="glass" className="stat-card">
-              <div className="stat-value text-gradient">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-              {stat.sublabel && <div className="stat-sublabel">{stat.sublabel}</div>}
-            </Card>
+        <figure className="hero__photo animate-fade-up animate-delay-1">
+          <img src={profilePhotoUrl} alt={t.hero.photoAlt} width={480} height={600} />
+        </figure>
+      </div>
+
+      <div className="hero__stack">
+        <p className="hero__stack-label">{t.hero.stackLabel}</p>
+        <ul>
+          {profileData.stackStrip.map((item) => (
+            <li key={item}>{item}</li>
           ))}
-        </div>
-
-        {/* Engineering Philosophy Pillars */}
-        <div className="hero-pillars">
-          <div className="pillar-item">
-            <Server size={16} className="pillar-icon" />
-            <span>APIs RESTful, Java / Spring & Node.js</span>
-          </div>
-          <div className="pillar-item">
-            <Layout size={16} className="pillar-icon" />
-            <span>Sites & Landing Pages Modernas</span>
-          </div>
-          <div className="pillar-item">
-            <Shield size={16} className="pillar-icon" />
-            <span>Clean Code, SOLID & Bancos SQL</span>
-          </div>
-        </div>
+        </ul>
       </div>
     </section>
   );

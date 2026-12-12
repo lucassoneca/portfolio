@@ -1,34 +1,28 @@
-export type SocialPlatform = 'github' | 'linkedin' | 'email' | 'whatsapp' | 'twitter' | 'youtube';
+import type { LocalizedText } from './i18n';
+
+export type SocialPlatform = 'github' | 'linkedin' | 'email';
 
 export interface SocialLink {
   platform: SocialPlatform;
   label: string;
   url: string;
   username: string;
-  iconName: string;
 }
 
-export interface ProfileStat {
-  id: string;
-  value: string | number;
-  label: string;
-  sublabel?: string;
+export interface ProfileFact {
+  label: LocalizedText;
+  value: LocalizedText;
 }
 
 export interface Profile {
   name: string;
-  birthDate: string; // ISO format 'YYYY-MM-DD'
-  age: number;
-  title: string;
-  headline: string;
-  location: string;
-  availableForHire: boolean;
-  statusText: string;
-  yearsOfExperience: number;
-  avatarUrl: string;
-  bio: string[];
-  interests: string[];
-  stats: ProfileStat[];
+  fullName: string;
+  role: LocalizedText;
+  headline: LocalizedText;
+  intro: LocalizedText;
+  about: LocalizedText[];
+  facts: ProfileFact[];
+  email: string;
+  stackStrip: string[];
   socialLinks: SocialLink[];
-  resumeUrl?: string;
 }

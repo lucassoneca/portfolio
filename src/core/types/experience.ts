@@ -1,16 +1,22 @@
+import type { LocalizedText } from './i18n';
+
 export interface ExperienceItem {
   id: string;
-  role: string;
+  role: LocalizedText;
   company: string;
-  companyUrl?: string;
-  location: string;
-  type: 'Full-time' | 'Contract' | 'Remote' | 'Hybrid';
-  period: {
-    start: string;
-    end: string | 'Present';
-  };
-  summary: string;
-  achievements: string[];
+  /** Ex.: "Cargo comissionado" / "Commissioned position". */
+  employmentNote?: LocalizedText;
+  period: LocalizedText;
+  current: boolean;
+  summary: LocalizedText;
+  highlights: LocalizedText[];
   technologies: string[];
-  architectureHighlights: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  title: LocalizedText;
+  institution: LocalizedText;
+  period: LocalizedText;
+  note?: LocalizedText;
 }
