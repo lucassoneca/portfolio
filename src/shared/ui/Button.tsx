@@ -1,35 +1,36 @@
-import React, { type ButtonHTMLAttributes } from 'react';
+import React from 'react';
 import './Button.css';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'cyber' | 'outline' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
-  icon?: React.ReactNode;
-  iconPosition?: 'left' | 'right';
-  isLoading?: boolean;
+export type ButtonVariant = 'primary' | 'secondary' | 'onDark';
+
+interface ButtonBaseProps {
+  variant?: ButtonVariant;
+  className?: string;
+  children: React.ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({
-  children,
-  variant = 'primary',
-  size = 'md',
-  icon,
-  iconPosition = 'left',
-  isLoading = false,
-  className = '',
-  disabled,
-  ...props
-}) => {
+type ButtonProps = ButtonBaseProps &
+  (
+    | ({ href: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className'>)
+    | ({ href?: undefined } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className'>)
+  );
+
+export const Button: React.FC<ButtonProps> = ({ variant = 'primary', className = '', children, ...rest }) => {
+  const classes = `btn btn--${variant} ${className}`.trim();
+
+  if ('href' in rest && rest.href) {
+    const { href, ...anchorProps } = rest;
+    return (
+      <a href={href} className={classes} {...anchorProps}>
+        {children}
+      </a>
+    );
+  }
+
+  const buttonProps = rest as React.ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button
-      className={`btn-custom btn-${variant} btn-${size} ${isLoading ? 'btn-loading' : ''} ${className}`}
-      disabled={disabled || isLoading}
-      {...props}
-    >
-      {isLoading && <span className="btn-spinner" />}
-      {!isLoading && icon && iconPosition === 'left' && <span className="btn-icon">{icon}</span>}
-      <span className="btn-content">{children}</span>
-      {!isLoading && icon && iconPosition === 'right' && <span className="btn-icon">{icon}</span>}
+    <button type="button" className={classes} {...buttonProps}>
+      {children}
     </button>
   );
 };

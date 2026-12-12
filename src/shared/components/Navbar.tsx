@@ -1,183 +1,87 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useI18n } from '../../core/i18n';
 import { useTheme } from '../../core/theme/ThemeContext';
-import { Terminal, Globe, Palette, Menu, X, Send } from 'lucide-react';
-import { Button } from '../ui/Button';
+import type { Language } from '../../core/types/i18n';
 import './Navbar.css';
 
-interface NavbarProps {
-  onToggleTerminal: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onToggleTerminal }) => {
-  const { t, language, toggleLanguage } = useI18n();
-  const { theme, setTheme, availableThemes } = useTheme();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
+export const Navbar: React.FC = () => {
+  const { t, language, setLanguage } = useI18n();
+  const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { href: '#about', label: t.nav.about },
-    { href: '#projects', label: t.nav.projects },
-    { href: '#skills', label: t.nav.skills },
-    { href: '#experience', label: t.nav.experience },
-    { href: '#contact', label: t.nav.contact },
+  const links = [
+    { href: '#sobre', label: t.nav.about },
+    { href: '#projetos', label: t.nav.projects },
+    { href: '#experiencia', label: t.nav.experience },
+    { href: '#habilidades', label: t.nav.skills },
+    { href: '#contato', label: t.nav.contact },
   ];
 
+  const languageButton = (lang: Language, label: string) => (
+    <button
+      type="button"
+      className={`navbar__lang-btn${language === lang ? ' is-active' : ''}`}
+      onClick={() => setLanguage(lang)}
+      aria-pressed={language === lang}
+    >
+      {label}
+    </button>
+  );
+
   return (
-    <header className={`navbar-header ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-container">
-        {/* Brand */}
-        <a href="#" className="navbar-brand">
-          <span className="brand-bracket">[</span>
-          <span className="brand-name">LBC</span>
-          <span className="brand-dot">.</span>
-          <span className="brand-title">DEV</span>
-          <span className="brand-bracket">]</span>
+    <header className={`navbar${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="navbar__inner">
+        <a href="#inicio" className="navbar__brand" aria-label="Lucas Bezerra">
+          <span className="navbar__brand-mark" aria-hidden="true">LB</span>
+          <span className="navbar__brand-name">Lucas Bezerra</span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="desktop-nav">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link">
+        <nav className={`navbar__links${menuOpen ? ' is-open' : ''}`} aria-label="Principal">
+          {links.map((link, index) => (
+            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+              <span className="navbar__link-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Action Controls */}
-        <div className="navbar-actions">
-          {/* Terminal Launcher */}
-          <button
-            className="control-btn terminal-trigger"
-            onClick={onToggleTerminal}
-            title={t.hero.openTerminal}
-            aria-label="Abrir Terminal CLI"
-          >
-            <Terminal size={17} />
-            <span className="terminal-label">CLI</span>
-            <kbd className="kbd-shortcut">`</kbd>
-          </button>
-
-          {/* Language Switcher */}
-          <button
-            className="control-btn"
-            onClick={toggleLanguage}
-            title={language === 'pt' ? 'Switch to English' : 'Mudar para Português'}
-            aria-label="Mudar idioma"
-          >
-            <Globe size={16} />
-            <span className="lang-text">{language.toUpperCase()}</span>
-          </button>
-
-          {/* Theme Selector */}
-          <div className="theme-selector-wrapper">
-            <button
-              className="control-btn"
-              onClick={() => setIsThemeMenuOpen(!isThemeMenuOpen)}
-              title="Alterar Tema"
-              aria-label="Selecionar tema"
-            >
-              <Palette size={16} />
-            </button>
-
-            {isThemeMenuOpen && (
-              <div className="theme-dropdown glass-panel-elevated animate-scale-up">
-                <div className="theme-dropdown-title">Themes</div>
-                {availableThemes.map((item) => (
-                  <button
-                    key={item.id}
-                    className={`theme-option ${theme === item.id ? 'active' : ''}`}
-                    onClick={() => {
-                      setTheme(item.id);
-                      setIsThemeMenuOpen(false);
-                    }}
-                  >
-                    <span className="theme-dot" style={{ backgroundColor: item.accentColor }} />
-                    <span>{item.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+        <div className="navbar__actions">
+          <div className="navbar__lang" role="group" aria-label={t.nav.languageLabel}>
+            {languageButton('pt', 'PT')}
+            {languageButton('en', 'EN')}
           </div>
 
-          {/* Contact CTA */}
-          <a href="#contact" className="hire-me-link">
-            <Button variant="primary" size="sm" icon={<Send size={14} />}>
-              {t.nav.hireMe}
-            </Button>
-          </a>
-
-          {/* Mobile Menu Toggle */}
           <button
-            className="mobile-menu-btn"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Menu"
+            type="button"
+            className="navbar__icon-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? t.nav.themeToDark : t.nav.themeToLight}
           >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+
+          <button
+            type="button"
+            className="navbar__icon-btn navbar__menu-btn"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
-
-      {/* Mobile Drawer */}
-      {isMobileMenuOpen && (
-        <div className="mobile-nav-drawer glass-panel-elevated animate-fade-in">
-          <div className="mobile-nav-links">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="mobile-nav-link"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="mobile-controls-row">
-              <button
-                className="control-btn"
-                onClick={() => {
-                  onToggleTerminal();
-                  setIsMobileMenuOpen(false);
-                }}
-              >
-                <Terminal size={16} />
-                <span>CLI Terminal</span>
-              </button>
-              <button className="control-btn" onClick={toggleLanguage}>
-                <Globe size={16} />
-                <span>{language === 'pt' ? 'English' : 'Português'}</span>
-              </button>
-            </div>
-            {/* Theme switcher in mobile drawer */}
-            <div className="mobile-theme-row">
-              <span className="mobile-theme-title">Tema Visual:</span>
-              <div className="mobile-theme-dots">
-                {availableThemes.map((item) => (
-                  <button
-                    key={item.id}
-                    className={`mobile-theme-dot-btn ${theme === item.id ? 'active' : ''}`}
-                    onClick={() => setTheme(item.id)}
-                    title={item.name}
-                  >
-                    <span className="theme-dot" style={{ backgroundColor: item.accentColor }} />
-                    <span>{item.name.split(' ')[0]}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 };

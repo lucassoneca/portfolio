@@ -1,27 +1,51 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark-obsidian">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lucas Bezerra da Cruz | Desenvolvedor Backend</title>
+    <title>Lucas Bezerra da Cruz | Desenvolvedor Full Stack</title>
     <meta
       name="description"
-      content="Portfólio profissional de Lucas Bezerra da Cruz - Desenvolvedor Backend formado em Análise e Desenvolvimento de Sistemas (ADS). Foco em APIs RESTful, Clean Architecture, SOLID, Node.js, TypeScript e Bancos de Dados."
+      content="Portfólio de Lucas Bezerra da Cruz, desenvolvedor full stack na SEMOB-DF/SUTINF. APIs REST, React, Java, TypeScript, PostgreSQL, Qlik Sense e projetos no ar para testar."
     />
     <meta
       name="keywords"
-      content="Lucas Bezerra da Cruz, Desenvolvedor Backend, ADS, Clean Architecture, SOLID, TypeScript, Node.js, PostgreSQL, MySQL, Docker, REST APIs"
+      content="Lucas Bezerra da Cruz, desenvolvedor full stack, Java, Spring Boot, TypeScript, Node.js, NestJS, React, PostgreSQL, Qlik Sense, SEMOB-DF, SUTINF"
     />
     <meta name="author" content="Lucas Bezerra da Cruz" />
-    <meta property="og:title" content="Lucas Bezerra da Cruz | Desenvolvedor Backend" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta property="og:title" content="Lucas Bezerra da Cruz | Desenvolvedor Full Stack" />
     <meta
       property="og:description"
-      content="Desenvolvedor Backend formado em Análise e Desenvolvimento de Sistemas. Foco em Clean Code, SOLID e Arquitetura de Software."
+      content="Desenvolvedor full stack na SEMOB-DF/SUTINF. Sistemas de mobilidade urbana, APIs, painéis de dados e projetos próprios no ar."
     />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Aplica o tema (salvo ou do sistema) antes da primeira pintura.
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio_theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#171210' : '#faf6f0');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

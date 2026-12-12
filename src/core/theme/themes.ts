@@ -1,32 +1,13 @@
 import type { ThemeConfig, ThemeMode } from '../types/theme';
 
+/**
+ * Dois temas apenas: claro (off-white quente) e escuro.
+ * Os tokens de cor de verdade ficam em src/styles/variables.css,
+ * chaveados por [data-theme='light' | 'dark'].
+ */
 export const THEMES: Record<ThemeMode, ThemeConfig> = {
-  'dark-obsidian': {
-    id: 'dark-obsidian',
-    name: 'Dark Obsidian',
-    accentColor: '#6366f1',
-    bgPreview: '#090d16',
-    isDark: true,
-  },
-  'cyber-matrix': {
-    id: 'cyber-matrix',
-    name: 'Cyber Matrix',
-    accentColor: '#10b981',
-    bgPreview: '#05130b',
-    isDark: true,
-  },
-  'midnight-neon': {
-    id: 'midnight-neon',
-    name: 'Midnight Neon',
-    accentColor: '#06b6d4',
-    bgPreview: '#070f21',
-    isDark: true,
-  },
-  'clean-light': {
-    id: 'clean-light',
-    name: 'Clean Light',
-    accentColor: '#4f46e5',
-    bgPreview: '#f8fafc',
-    isDark: false,
-  },
+  light: { id: 'light', background: '#faf6f0', isDark: false },
+  dark: { id: 'dark', background: '#171210', isDark: true },
 };
+
+export const THEME_STORAGE_KEY = 'portfolio_theme';

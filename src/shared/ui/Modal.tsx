@@ -7,6 +7,7 @@ export interface ModalProps {
   onClose: () => void;
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
+  closeLabel: string;
   children: React.ReactNode;
   maxWidth?: string;
 }
@@ -16,21 +17,19 @@ export const Modal: React.FC<ModalProps> = ({
   onClose,
   title,
   subtitle,
+  closeLabel,
   children,
-  maxWidth = '880px',
+  maxWidth = '640px',
 }) => {
   useEffect(() => {
+    if (!isOpen) return undefined;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
-
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
@@ -40,10 +39,13 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
-        className="modal-container glass-panel-elevated animate-scale-up"
+        className="modal-container"
         style={{ maxWidth }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' ? title : undefined}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">
@@ -51,7 +53,7 @@ export const Modal: React.FC<ModalProps> = ({
             {title && <h3 className="modal-title">{title}</h3>}
             {subtitle && <p className="modal-subtitle">{subtitle}</p>}
           </div>
-          <button className="modal-close-btn" onClick={onClose} aria-label="Fechar modal">
+          <button type="button" className="modal-close-btn" onClick={onClose} aria-label={closeLabel}>
             <X size={20} />
           </button>
         </div>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Despacha, Brasília!">
+  <!-- Capa ilustrada do jogo: Praça dos Três Poderes, traço chapado -->
+  <rect width="1200" height="750" fill="#f7ead9"/>
+  <circle cx="985" cy="140" r="78" fill="#7f1d2d"/>
+  <circle cx="985" cy="140" r="104" fill="none" stroke="#7f1d2d" stroke-width="3" stroke-dasharray="4 10" opacity="0.45"/>
+
+  <!-- nuvens -->
+  <g fill="#fffaf2">
+    <rect x="90" y="105" width="210" height="34" rx="17"/>
+    <rect x="140" y="78" width="120" height="34" rx="17"/>
+    <rect x="700" y="70" width="170" height="30" rx="15"/>
+  </g>
+
+  <!-- gramado / praça -->
+  <rect x="0" y="560" width="1200" height="190" fill="#33523b"/>
+  <rect x="0" y="560" width="1200" height="14" fill="#27402e"/>
+  <path d="M430 750 L560 574 L640 574 L770 750 Z" fill="#e8dcc8"/>
+
+  <!-- Congresso: torres -->
+  <g>
+    <rect x="548" y="150" width="42" height="410" fill="#fdf6ec" stroke="#3a2a24" stroke-width="5"/>
+    <rect x="610" y="150" width="42" height="410" fill="#fdf6ec" stroke="#3a2a24" stroke-width="5"/>
+    <g stroke="#c9b299" stroke-width="4">
+      <path d="M548 205 H590 M548 260 H590 M548 315 H590 M548 370 H590 M548 425 H590 M548 480 H590"/>
+      <path d="M610 205 H652 M610 260 H652 M610 315 H652 M610 370 H652 M610 425 H652 M610 480 H652"/>
+    </g>
+    <!-- plataforma -->
+    <rect x="330" y="520" width="540" height="42" fill="#fdf6ec" stroke="#3a2a24" stroke-width="5"/>
+    <!-- cúpula (Senado) -->
+    <path d="M360 520 a78 78 0 0 1 156 0 Z" fill="#7f1d2d" stroke="#3a2a24" stroke-width="5"/>
+    <!-- tigela (Câmara) -->
+    <path d="M700 470 h170 a85 58 0 0 1 -170 0 Z" fill="#7f1d2d" stroke="#3a2a24" stroke-width="5"/>
+    <rect x="772" y="520" width="26" height="20" fill="#3a2a24"/>
+    <!-- rampa -->
+    <path d="M330 562 L470 640 h60 L400 562 Z" fill="#e8dcc8" stroke="#3a2a24" stroke-width="4"/>
+  </g>
+
+  <!-- bandeira -->
+  <g>
+    <rect x="176" y="300" width="7" height="262" fill="#3a2a24"/>
+    <path d="M183 304 h96 l-18 26 18 26 h-96 Z" fill="#33523b"/>
+    <circle cx="224" cy="330" r="13" fill="#f2c14e"/>
+  </g>
+
+  <!-- cartões de processo do jogo -->
+  <g font-family="'Archivo', sans-serif" font-weight="700">
+    <g transform="rotate(-7 250 470)">
+      <rect x="150" y="420" width="200" height="104" rx="14" fill="#fffdf9" stroke="#3a2a24" stroke-width="5"/>
+      <rect x="172" y="444" width="110" height="14" rx="7" fill="#7f1d2d"/>
+      <rect x="172" y="472" width="150" height="11" rx="5.5" fill="#c9b299"/>
+      <rect x="172" y="494" width="92" height="11" rx="5.5" fill="#c9b299"/>
+    </g>
+    <g transform="rotate(6 950 440)">
+      <rect x="852" y="392" width="200" height="104" rx="14" fill="#fffdf9" stroke="#3a2a24" stroke-width="5"/>
+      <circle cx="890" cy="430" r="17" fill="#33523b"/>
+      <path d="M881 430 l7 7 12 -13" fill="none" stroke="#fffdf9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="920" y="421" width="104" height="14" rx="7" fill="#3a2a24"/>
+      <rect x="876" y="458" width="148" height="11" rx="5.5" fill="#c9b299"/>
+    </g>
+    <!-- relógio -->
+    <g>
+      <circle cx="1035" cy="585" r="52" fill="#fffdf9" stroke="#3a2a24" stroke-width="6"/>
+      <path d="M1035 585 V552 M1035 585 L1060 600" stroke="#7f1d2d" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="1035" cy="585" r="7" fill="#3a2a24"/>
+    </g>
+  </g>
+
+  <text x="64" y="700" font-family="'Bricolage Grotesque', 'Archivo', sans-serif" font-size="54" font-weight="800" fill="#fdf6ec">Despacha, Brasília!</text>
+</svg>
