@@ -21,8 +21,8 @@ export const projectsData: Project[] = [
     tags: [{ pt: 'NestJS', en: 'NestJS' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'Prisma', en: 'Prisma' }, { pt: 'React', en: 'React' }, { pt: 'JWT', en: 'JWT' }],
     image: '/images/nexus_store.jpg',
     imageAlt: {
-      pt: 'Catálogo da NEXUS Store com busca, categorias e produtos',
-      en: 'NEXUS Store catalog with search, categories and products',
+      pt: 'Página inicial da NEXUS Store com um mouse em destaque, preço e especificações',
+      en: 'NEXUS Store home page featuring a mouse with its price and specs',
     },
     githubUrl: 'https://github.com/lucassoneca/E-Commerce-base',
     liveUrl: 'https://lojalucas.vercel.app/',
