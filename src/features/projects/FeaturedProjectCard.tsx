@@ -4,6 +4,7 @@ import { useI18n } from '../../core/i18n';
 import type { Project } from '../../core/types/project';
 import { Badge } from '../../shared/ui/Badge';
 import { Button } from '../../shared/ui/Button';
+import { GithubIcon } from '../../shared/ui/Icons';
 
 interface FeaturedProjectCardProps {
   project: Project;
@@ -46,12 +47,20 @@ export const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({ projec
           ))}
         </div>
 
-        {project.liveUrl && (
-          <Button href={project.liveUrl} target="_blank" rel="noreferrer" className="featured-project__cta">
-            {t.projects.visitSite}
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Button>
-        )}
+        <div className="featured-project__cta">
+          {project.liveUrl && (
+            <Button href={project.liveUrl} target="_blank" rel="noreferrer">
+              {t.projects.visitSite}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Button>
+          )}
+          {project.githubUrl && (
+            <Button variant="secondary" href={project.githubUrl} target="_blank" rel="noreferrer">
+              <GithubIcon size={18} />
+              {t.projects.viewCode}
+            </Button>
+          )}
+        </div>
       </div>
     </article>
   );

@@ -28,8 +28,7 @@ src/
 │   ├── about/            # texto + fatos
 │   ├── projects/         # destaques alternados, grade numerada, modal de resumo
 │   ├── experience/       # trajetória + formação
-│   ├── skills/           # cartões por grupo
-│   └── contact/          # bloco escuro de fechamento (e-mail, links, CV)
+│   └── skills/           # cartões por grupo
 │
 ├── shared/               # blocos genéricos, sem regra de negócio
 │   ├── ui/               # Button, Badge, Card, Modal, SectionHeader, Icons
@@ -67,9 +66,8 @@ src/
 - **Foto em data URI.** `assets/profilePhoto.ts` embute a foto recortada
   (4:5). Quando houver upload binário, mover para
   `public/images/profile.jpg` e referenciar por URL.
-- **Capas dos projetos em destaque** são ilustrações SVG em
-  `public/images/` (`despacha-brasilia.svg`, `nexus-store.svg`,
-  `bot-ofertas-telegram.svg`) — capas desenhadas, não capturas de tela.
+- **Imagens dos projetos** ficam em `public/images/`. Projetos com `video`
+  (em `public/videos/`) mostram o vídeo no modal de resumo.
 
 ## Adicionar um projeto
 

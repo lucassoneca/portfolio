@@ -8,7 +8,6 @@ import { AboutSection } from './features/about/AboutSection';
 import { ProjectsSection } from './features/projects/ProjectsSection';
 import { ExperienceTimeline } from './features/experience/ExperienceTimeline';
 import { SkillsMatrix } from './features/skills/SkillsMatrix';
-import { ContactSection } from './features/contact/ContactSection';
 
 const MainLayout: React.FC = () => (
   <div className="app-container">
@@ -19,7 +18,6 @@ const MainLayout: React.FC = () => (
       <ProjectsSection />
       <ExperienceTimeline />
       <SkillsMatrix />
-      <ContactSection />
     </main>
     <Footer />
   </div>

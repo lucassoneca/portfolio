@@ -13,7 +13,6 @@ export interface I18nDictionary {
     projects: string;
     experience: string;
     skills: string;
-    contact: string;
     openMenu: string;
     closeMenu: string;
     languageLabel: string;
@@ -44,6 +43,7 @@ export interface I18nDictionary {
     viewCode: string;
     modalHighlights: string;
     close: string;
+    videoLabel: string;
   };
   experience: {
     title: string;
@@ -60,15 +60,6 @@ export interface I18nDictionary {
     };
     years: string;
     year: string;
-  };
-  contact: {
-    title: string;
-    intro: string;
-    emailLabel: string;
-    copyEmail: string;
-    emailCopied: string;
-    sendEmail: string;
-    downloadCv: string;
   };
   footer: {
     note: string;

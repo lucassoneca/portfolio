@@ -6,7 +6,6 @@ export const en: I18nDictionary = {
     projects: 'Projects',
     experience: 'Experience',
     skills: 'Skills',
-    contact: 'Contact',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     languageLabel: 'Language',
@@ -37,6 +36,7 @@ export const en: I18nDictionary = {
     viewCode: 'View code',
     modalHighlights: "What's in it",
     close: 'Close',
+    videoLabel: 'Project video',
   },
   experience: {
     title: 'Experience',
@@ -53,15 +53,6 @@ export const en: I18nDictionary = {
     },
     years: 'years',
     year: 'year',
-  },
-  contact: {
-    title: "Let's talk?",
-    intro: 'If you want to talk about work, a project, or just exchange ideas, reach me by email or on LinkedIn. I reply there.',
-    emailLabel: 'Email',
-    copyEmail: 'Copy email',
-    emailCopied: 'Copied',
-    sendEmail: 'Send email',
-    downloadCv: 'Download CV',
   },
   footer: {
     note: 'Built by me, with React and TypeScript.',

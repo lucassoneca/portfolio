@@ -1,7 +1,7 @@
 import React from 'react';
 import './Button.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'onDark';
+export type ButtonVariant = 'primary' | 'secondary';
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;

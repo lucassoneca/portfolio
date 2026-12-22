@@ -2,6 +2,32 @@ import type { Project } from '../core/types/project';
 
 export const projectsData: Project[] = [
   {
+    id: 'nexus-store',
+    title: { pt: 'NEXUS Store', en: 'NEXUS Store' },
+    tagline: {
+      pt: 'E-commerce de tecnologia, do catálogo ao carrinho',
+      en: 'A tech e-commerce store, from catalog to cart',
+    },
+    description: {
+      pt: 'Loja virtual full stack: API em NestJS com PostgreSQL e interface em React. Vai do catálogo com busca e filtros até o pedido, o rastreamento da entrega e o painel administrativo. Pagamento e transportadora são simulados.',
+      en: 'A full stack online store: a NestJS API with PostgreSQL and a React interface. It goes from a catalog with search and filters to orders, delivery tracking and an admin panel. Payment and shipping are simulated.',
+    },
+    highlights: [
+      { pt: 'API REST com login JWT e perfis de cliente e administrador', en: 'REST API with JWT login and customer and admin roles' },
+      { pt: 'Preço, frete e total calculados no servidor', en: 'Price, shipping and total calculated on the server' },
+      { pt: 'Painel com pedidos, estoque e auditoria de acessos', en: 'Dashboard with orders, stock and access audit' },
+    ],
+    featured: true,
+    tags: [{ pt: 'NestJS', en: 'NestJS' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'Prisma', en: 'Prisma' }, { pt: 'React', en: 'React' }, { pt: 'JWT', en: 'JWT' }],
+    image: '/images/nexus_store.jpg',
+    imageAlt: {
+      pt: 'Catálogo da NEXUS Store com busca, categorias e produtos',
+      en: 'NEXUS Store catalog with search, categories and products',
+    },
+    githubUrl: 'https://github.com/lucassoneca/E-Commerce-base',
+    liveUrl: 'https://lojalucas.vercel.app/',
+  },
+  {
     id: 'despacha-brasilia',
     title: { pt: 'Despacha, Brasília!', en: 'Despacha, Brasília!' },
     tagline: {
@@ -27,38 +53,14 @@ export const projectsData: Project[] = [
       },
     ],
     featured: true,
-    tags: [{ pt: 'Jogo 3D', en: '3D game' }, { pt: 'Educação', en: 'Education' }, { pt: 'Web', en: 'Web' }],
-    image: '/images/despacha-brasilia.svg',
+    tags: [{ pt: 'JavaScript', en: 'JavaScript' }, { pt: 'Three.js', en: 'Three.js' }, { pt: 'Educação', en: 'Education' }],
+    image: '/images/despacha_brasilia.jpg',
     imageAlt: {
-      pt: 'Ilustração da Praça dos Três Poderes com as torres do Congresso',
-      en: 'Illustration of Praça dos Três Poderes with the Congress towers',
+      pt: 'Tela do jogo com a Praça dos Três Poderes em 3D',
+      en: 'Game screen with Praça dos Três Poderes in 3D',
     },
+    githubUrl: 'https://github.com/lucassoneca/democracy-game',
     liveUrl: 'https://undfavancabsb.vercel.app/',
-  },
-  {
-    id: 'nexus-store',
-    title: { pt: 'NEXUS Store', en: 'NEXUS Store' },
-    tagline: {
-      pt: 'E-commerce de tecnologia, do catálogo ao carrinho',
-      en: 'A tech e-commerce store, from catalog to cart',
-    },
-    description: {
-      pt: 'Loja virtual de produtos de tecnologia com busca, filtro por categorias, ordenação e carrinho de compras funcionando. São 6 produtos no catálogo, com a experiência completa de navegar, escolher e fechar a compra.',
-      en: 'An online tech store with search, category filters, sorting and a working shopping cart. The catalog has 6 products, with the full experience of browsing, choosing and checking out.',
-    },
-    highlights: [
-      { pt: 'Busca e filtro por categorias', en: 'Search and category filtering' },
-      { pt: 'Ordenação por preço e nome', en: 'Sorting by price and name' },
-      { pt: 'Carrinho de compras completo', en: 'Full shopping cart' },
-    ],
-    featured: true,
-    tags: [{ pt: 'E-commerce', en: 'E-commerce' }, { pt: 'Web', en: 'Web' }, { pt: 'Carrinho', en: 'Cart' }],
-    image: '/images/nexus-store.svg',
-    imageAlt: {
-      pt: 'Ilustração de vitrine de loja de tecnologia com produtos e carrinho',
-      en: 'Illustration of a tech storefront with products and a cart',
-    },
-    liveUrl: 'https://lojalucas.vercel.app/',
   },
   {
     id: 'forumhub',
@@ -83,6 +85,31 @@ export const projectsData: Project[] = [
     githubUrl: 'https://github.com/lucassoneca/ForumHub-One',
   },
   {
+    id: 'bot-ofertas-telegram',
+    title: { pt: 'Bot de Ofertas no Telegram', en: 'Telegram Deals Bot' },
+    tagline: {
+      pt: 'Bot que monitora ofertas do Mercado Livre',
+      en: 'A bot that monitors Mercado Livre deals',
+    },
+    description: {
+      pt: 'Bot de Telegram que acompanha ofertas do Mercado Livre e manda as boas para o canal, já com imagem do produto, link, validação de cupom e comparação de preço. A ideia era simples: ninguém perder promoção boa por falta de aviso.',
+      en: 'A Telegram bot that tracks Mercado Livre deals and posts the good ones to the channel, with product image, link, coupon validation and price comparison. The idea was simple: nobody should miss a good deal for lack of a heads-up.',
+    },
+    highlights: [
+      { pt: 'Monitoramento de ofertas do Mercado Livre', en: 'Mercado Livre deal monitoring' },
+      { pt: 'Envio com imagem, link e comparação de preço', en: 'Posts with image, link and price comparison' },
+      { pt: 'Validação de cupons antes de postar', en: 'Coupon validation before posting' },
+    ],
+    featured: false,
+    tags: [{ pt: 'Telegram Bot', en: 'Telegram Bot' }, { pt: 'Automação', en: 'Automation' }, { pt: 'Mercado Livre', en: 'Mercado Livre' }],
+    image: '/images/bot_ofertas.jpg',
+    imageAlt: {
+      pt: 'Prévia das mensagens que o bot envia no Telegram',
+      en: 'Preview of the messages the bot sends on Telegram',
+    },
+    githubUrl: 'https://github.com/lucassoneca/botTelegram',
+  },
+  {
     id: 'literalura',
     title: { pt: 'LiterAlura', en: 'LiterAlura' },
     tagline: {
@@ -105,28 +132,30 @@ export const projectsData: Project[] = [
     githubUrl: 'https://github.com/lucassoneca/literalura',
   },
   {
-    id: 'bot-ofertas-telegram',
-    title: { pt: 'Bot de Ofertas no Telegram', en: 'Telegram Deals Bot' },
+    id: 'berserk-vale-de-godo',
+    title: { pt: 'Berserk: Vale de Godo', en: 'Berserk: Vale de Godo' },
     tagline: {
-      pt: 'Bot que monitora ofertas do Mercado Livre',
-      en: 'A bot that monitors Mercado Livre deals',
+      pt: 'Projeto de fã: do Canvas em TypeScript à Godot 4',
+      en: 'Fan project: from TypeScript and Canvas to Godot 4',
     },
     description: {
-      pt: 'Bot de Telegram que acompanha ofertas do Mercado Livre e manda as boas para o canal, já com imagem do produto, link, validação de cupom e comparação de preço. A ideia era simples: ninguém perder promoção boa por falta de aviso.',
-      en: 'A Telegram bot that tracks Mercado Livre deals and posts the good ones to the channel, with product image, link, coupon validation and price comparison. The idea was simple: nobody should miss a good deal for lack of a heads-up.',
+      pt: 'RPG de ação com sprites 2D em cenários 3D. Começou no navegador, com motor próprio em TypeScript e Canvas, e foi refeito na Godot, que assumiu luz, sombra e física. Berserk é obra de Kentaro Miura: este é um projeto de estudo não oficial, sem fins comerciais, com arte gerada com apoio de IA.',
+      en: 'An action RPG with 2D sprites in 3D scenes. It started in the browser, with a custom engine in TypeScript and Canvas, and was rebuilt in Godot, which took over light, shadow and physics. Berserk is a work by Kentaro Miura: this is an unofficial, non-commercial study project, with art generated with AI support.',
     },
     highlights: [
-      { pt: 'Monitoramento de ofertas do Mercado Livre', en: 'Mercado Livre deal monitoring' },
-      { pt: 'Envio com imagem, link e comparação de preço', en: 'Posts with image, link and price comparison' },
-      { pt: 'Validação de cupons antes de postar', en: 'Coupon validation before posting' },
+      { pt: 'Regiões, inimigos e missões definidos em tabelas de dados', en: 'Regions, enemies and quests defined in data tables' },
+      { pt: 'Áreas de combate em ondas e masmorras com chefes', en: 'Wave combat areas and dungeons with bosses' },
+      { pt: 'Duas versões do mesmo jogo, para comparar as escolhas', en: 'Two versions of the same game, to compare the choices' },
     ],
     featured: false,
-    tags: [{ pt: 'Telegram Bot', en: 'Telegram Bot' }, { pt: 'Automação', en: 'Automation' }, { pt: 'Mercado Livre', en: 'Mercado Livre' }],
-    image: '/images/bot-ofertas-telegram.svg',
-    imageAlt: {
-      pt: 'Ilustração de bot de ofertas com etiqueta de preço',
-      en: 'Illustration of a deals bot with a price tag',
-    },
+    tags: [{ pt: 'Godot 4', en: 'Godot 4' }, { pt: 'GDScript', en: 'GDScript' }, { pt: 'TypeScript', en: 'TypeScript' }],
+    image: '/images/berserk.jpg',
+    imageAlt: { pt: 'Tela do jogo Berserk: Vale de Godo', en: 'Screen of the game Berserk: Vale de Godo' },
+    video: '/videos/berserk.mp4',
+    githubUrl: 'https://github.com/lucassoneca/Godot-berserk-game',
+    extraLinks: [
+      { label: { pt: 'Versão web', en: 'Web version' }, url: 'https://github.com/lucassoneca/game-berserk' },
+    ],
   },
   {
     id: 'chatbot-typescript',

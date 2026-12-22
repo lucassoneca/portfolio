@@ -39,15 +39,6 @@
   color: var(--accent);
 }
 
-.btn--onDark {
-  background-color: var(--dark-block-ink);
-  color: var(--dark-block);
-}
-
-.btn--onDark:hover {
-  background-color: #ffffff;
-}
-
 .btn:disabled {
   opacity: 0.65;
   cursor: wait;

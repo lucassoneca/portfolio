@@ -11,6 +11,9 @@ export interface Project {
   tags: LocalizedText[];
   image: string;
   imageAlt: LocalizedText;
+  /** Vídeo curto exibido no modal no lugar da imagem. */
+  video?: string;
   githubUrl?: string;
+  extraLinks?: { label: LocalizedText; url: string }[];
   liveUrl?: string;
 }

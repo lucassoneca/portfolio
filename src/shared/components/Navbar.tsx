@@ -23,7 +23,6 @@ export const Navbar: React.FC = () => {
     { href: '#projetos', label: t.nav.projects },
     { href: '#experiencia', label: t.nav.experience },
     { href: '#habilidades', label: t.nav.skills },
-    { href: '#contato', label: t.nav.contact },
   ];
 
   const languageButton = (lang: Language, label: string) => (

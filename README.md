@@ -32,7 +32,7 @@ Detalhes em [ARCHITECTURE.md](./ARCHITECTURE.md).
 src/
 ├── core/       # tipos, i18n (PT/EN) e tema (claro/escuro)
 ├── data/       # conteúdo tipado e localizado (perfil, projetos, experiência, habilidades)
-├── features/   # hero, about, projects, experience, skills, contact
+├── features/   # hero, about, projects, experience, skills
 ├── shared/     # ui (Button, Badge, Card, Modal, SectionHeader), components (Navbar, Footer), lib
 └── styles/     # tokens (variables.css), reset, animações e entrada global
 ```
