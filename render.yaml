@@ -1,0 +1,61 @@
+# Hospeda no Render, de uma vez, os projetos mostrados no portfólio.
+# Render > New > Blueprint > repositório do portfólio.
+# Sem banco externo: os dados ficam na memória e voltam ao exemplo inicial quando o serviço reinicia.
+services:
+  - type: web
+    name: lucas-forumhub
+    runtime: docker
+    repo: https://github.com/lucassoneca/ForumHub-One
+    branch: main
+    plan: free
+    region: virginia
+    healthCheckPath: /api/topicos
+
+  - type: web
+    name: lucas-literalura
+    runtime: docker
+    repo: https://github.com/lucassoneca/literalura
+    branch: main
+    plan: free
+    region: virginia
+    healthCheckPath: /api/livros
+
+  - type: web
+    name: lucas-banco-konoha
+    runtime: docker
+    repo: https://github.com/lucassoneca/banco-konoha
+    branch: main
+    plan: free
+    region: virginia
+    healthCheckPath: /api/contas
+
+  - type: web
+    name: lucas-buscacep
+    runtime: docker
+    repo: https://github.com/lucassoneca/BuscaCep
+    branch: main
+    plan: free
+    region: virginia
+    healthCheckPath: /api/openapi
+
+  - type: web
+    name: lucas-chatbot-atendimento
+    runtime: docker
+    repo: https://github.com/lucassoneca/chatbot
+    branch: main
+    plan: free
+    region: virginia
+    healthCheckPath: /api/docs
+    envVars:
+      - key: ADMIN_SENHA # senha do painel de respostas, visível no Render em Environment
+        generateValue: true
+
+  - type: web
+    name: lucas-bot-ofertas
+    runtime: docker
+    repo: https://github.com/lucassoneca/botTelegram
+    branch: main
+    plan: free
+    region: virginia
+    healthCheckPath: /api/status
+    dockerCommand: node src/server.js # só o painel, sem conectar no Telegram
