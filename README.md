@@ -4,6 +4,8 @@ Portfólio pessoal de Lucas Bezerra da Cruz, desenvolvedor full stack na
 SEMOB-DF/SUTINF. Feito com React 19, TypeScript (strict) e Vite, com CSS
 vanilla baseado em design tokens — sem framework de CSS e sem CSS-in-JS.
 
+**[Abrir o portfólio](https://lucasbezerra.vercel.app)**
+
 ## O que tem aqui
 
 - **PT/EN**: português por padrão, inglês completo (interface e conteúdo),
