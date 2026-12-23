@@ -76,6 +76,7 @@ export const ProjectSummaryModal: React.FC<ProjectSummaryModalProps> = ({ projec
               )}
             </div>
           )}
+          {project.slowStart && <p className="project-slide__note">{t.projects.slowStart}</p>}
         </div>
       )}
     </Modal>

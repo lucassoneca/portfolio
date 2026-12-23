@@ -5,9 +5,8 @@ export interface Project {
   title: LocalizedText;
   tagline: LocalizedText;
   description: LocalizedText;
-  /** Pontos mostrados no modal de resumo (projetos secundários). */
+  /** Pontos principais do projeto. */
   highlights: LocalizedText[];
-  featured: boolean;
   tags: LocalizedText[];
   image: string;
   imageAlt: LocalizedText;
@@ -16,4 +15,6 @@ export interface Project {
   githubUrl?: string;
   extraLinks?: { label: LocalizedText; url: string }[];
   liveUrl?: string;
+  /** Hospedagem gratuita que adormece: avisa que a primeira abertura demora. */
+  slowStart?: boolean;
 }

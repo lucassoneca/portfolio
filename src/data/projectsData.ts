@@ -17,7 +17,6 @@ export const projectsData: Project[] = [
       { pt: 'Preço, frete e total calculados no servidor', en: 'Price, shipping and total calculated on the server' },
       { pt: 'Painel com pedidos, estoque e auditoria de acessos', en: 'Dashboard with orders, stock and access audit' },
     ],
-    featured: true,
     tags: [{ pt: 'NestJS', en: 'NestJS' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'Prisma', en: 'Prisma' }, { pt: 'React', en: 'React' }, { pt: 'JWT', en: 'JWT' }],
     image: '/images/nexus_store.jpg',
     imageAlt: {
@@ -52,7 +51,6 @@ export const projectsData: Project[] = [
         en: 'Real steps of the Brazilian constitutional process',
       },
     ],
-    featured: true,
     tags: [{ pt: 'JavaScript', en: 'JavaScript' }, { pt: 'Three.js', en: 'Three.js' }, { pt: 'Educação', en: 'Education' }],
     image: '/images/despacha_brasilia.jpg',
     imageAlt: {
@@ -78,7 +76,6 @@ export const projectsData: Project[] = [
       { pt: 'Busca, filtros e paginação feitos no banco', en: 'Search, filters and pagination done in the database' },
       { pt: 'Testes que passam pela API inteira', en: 'Tests that go through the whole API' },
     ],
-    featured: false,
     tags: [{ pt: 'Java', en: 'Java' }, { pt: 'Spring Boot', en: 'Spring Boot' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'React', en: 'React' }, { pt: 'JWT', en: 'JWT' }],
     image: '/images/forumhub.jpg',
     imageAlt: {
@@ -86,6 +83,8 @@ export const projectsData: Project[] = [
       en: 'ForumHub question list with search and filters',
     },
     githubUrl: 'https://github.com/lucassoneca/ForumHub-One',
+    liveUrl: 'https://lucas-forumhub.onrender.com',
+    slowStart: true,
   },
   {
     id: 'bot-ofertas-telegram',
@@ -103,7 +102,6 @@ export const projectsData: Project[] = [
       { pt: 'Só administradores publicam no canal', en: 'Only administrators can post to the channel' },
       { pt: 'Painel com a prévia de cada mensagem', en: 'Dashboard with a preview of each message' },
     ],
-    featured: false,
     tags: [{ pt: 'Node.js', en: 'Node.js' }, { pt: 'Express', en: 'Express' }, { pt: 'Telegram Bot', en: 'Telegram Bot' }, { pt: 'React', en: 'React' }],
     image: '/images/bot_ofertas.jpg',
     imageAlt: {
@@ -111,6 +109,8 @@ export const projectsData: Project[] = [
       en: 'Bot dashboard with deals on one side and the channel message on the other',
     },
     githubUrl: 'https://github.com/lucassoneca/botTelegram',
+    liveUrl: 'https://lucas-bot-ofertas.onrender.com',
+    slowStart: true,
   },
   {
     id: 'literalura',
@@ -128,7 +128,6 @@ export const projectsData: Project[] = [
       { pt: 'Linha do tempo: quem estava vivo em cada ano', en: 'Timeline: who was alive in each year' },
       { pt: 'Tabelas versionadas com Flyway', en: 'Database tables versioned with Flyway' },
     ],
-    featured: false,
     tags: [{ pt: 'Java', en: 'Java' }, { pt: 'Spring Boot', en: 'Spring Boot' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'React', en: 'React' }],
     image: '/images/literalura.jpg',
     imageAlt: {
@@ -136,6 +135,8 @@ export const projectsData: Project[] = [
       en: 'LiterAlura shelf showing the book spines',
     },
     githubUrl: 'https://github.com/lucassoneca/literalura',
+    liveUrl: 'https://lucas-literalura.onrender.com',
+    slowStart: true,
   },
   {
     id: 'berserk-vale-de-godo',
@@ -153,7 +154,6 @@ export const projectsData: Project[] = [
       { pt: 'Áreas de combate em ondas e masmorras com chefes', en: 'Wave combat areas and dungeons with bosses' },
       { pt: 'Duas versões do mesmo jogo, para comparar as escolhas', en: 'Two versions of the same game, to compare the choices' },
     ],
-    featured: false,
     tags: [{ pt: 'Godot 4', en: 'Godot 4' }, { pt: 'GDScript', en: 'GDScript' }, { pt: 'TypeScript', en: 'TypeScript' }],
     image: '/images/berserk.jpg',
     imageAlt: { pt: 'Tela do jogo Berserk: Vale de Godo', en: 'Screen of the game Berserk: Vale de Godo' },
@@ -179,7 +179,6 @@ export const projectsData: Project[] = [
       { pt: 'Entende acentos, plurais e conversas em etapas', en: 'Handles accents, plurals and multi-step conversations' },
       { pt: 'Limite de mensagens e limpeza de conversas antigas', en: 'Message limits and cleanup of old conversations' },
     ],
-    featured: false,
     tags: [{ pt: 'TypeScript', en: 'TypeScript' }, { pt: 'NestJS', en: 'NestJS' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'React', en: 'React' }],
     image: '/images/chatbot.jpg',
     imageAlt: {
@@ -187,6 +186,8 @@ export const projectsData: Project[] = [
       en: 'Chat next to the reason for each answer',
     },
     githubUrl: 'https://github.com/lucassoneca/chatbot',
+    liveUrl: 'https://lucas-chatbot-atendimento.onrender.com',
+    slowStart: true,
   },
   {
     id: 'banco-konoha',
@@ -204,7 +205,6 @@ export const projectsData: Project[] = [
       { pt: 'Teste com 20 operações ao mesmo tempo', en: 'A test with 20 simultaneous operations' },
       { pt: 'Depósito, saque, transferência e extrato', en: 'Deposits, withdrawals, transfers and statements' },
     ],
-    featured: false,
     tags: [{ pt: 'Java', en: 'Java' }, { pt: 'Spring Boot', en: 'Spring Boot' }, { pt: 'PostgreSQL', en: 'PostgreSQL' }, { pt: 'React', en: 'React' }, { pt: 'JUnit', en: 'JUnit' }],
     image: '/images/banco_konoha.jpg',
     imageAlt: {
@@ -212,6 +212,8 @@ export const projectsData: Project[] = [
       en: 'Banco Konoha passbook with the account and statement',
     },
     githubUrl: 'https://github.com/lucassoneca/banco-konoha',
+    liveUrl: 'https://lucas-banco-konoha.onrender.com',
+    slowStart: true,
   },
   {
     id: 'buscacep',
@@ -229,7 +231,6 @@ export const projectsData: Project[] = [
       { pt: 'Mensagens claras quando o ViaCEP falha', en: 'Clear messages when ViaCEP fails' },
       { pt: 'Busca pelo CEP ou pelo nome da rua', en: 'Search by ZIP code or street name' },
     ],
-    featured: false,
     tags: [{ pt: 'Java', en: 'Java' }, { pt: 'Spring Boot', en: 'Spring Boot' }, { pt: 'React', en: 'React' }, { pt: 'ViaCEP', en: 'ViaCEP' }],
     image: '/images/buscacep.jpg',
     imageAlt: {
@@ -237,8 +238,7 @@ export const projectsData: Project[] = [
       en: 'Envelope with the address found from the ZIP code',
     },
     githubUrl: 'https://github.com/lucassoneca/BuscaCep',
+    liveUrl: 'https://lucas-buscacep.onrender.com',
+    slowStart: true,
   },
 ];
-
-export const featuredProjects = projectsData.filter((project) => project.featured);
-export const otherProjects = projectsData.filter((project) => !project.featured);

@@ -34,11 +34,15 @@ export interface I18nDictionary {
   projects: {
     title: string;
     intro: string;
-    featuredLabel: string;
     liveBadge: string;
     visitSite: string;
-    otherTitle: string;
-    otherIntro: string;
+    showAll: string;
+    showCarousel: string;
+    carousel: string;
+    previous: string;
+    next: string;
+    watchVideo: string;
+    slowStart: string;
     viewSummary: string;
     viewCode: string;
     modalHighlights: string;
