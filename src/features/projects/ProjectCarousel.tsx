@@ -21,7 +21,9 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, onSe
     const slide = track.current?.children[index] as HTMLElement | undefined;
     if (!track.current || !slide) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.current.scrollTo({ left: slide.offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+    track.current.scrollTo({ left: slide.offsetLeft, behavior: reduced ? 'instant' : 'smooth' });
+    // Com as animações desligadas no sistema, o projeto surge no lugar, sem deslizar
+    if (reduced) slide.animate({ opacity: [0, 1] }, { duration: 500, easing: 'ease-out' });
   };
 
   const handleScroll = () => {
